@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART RESTAURANT — Premium Aqlli Restoran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🔥</div>
+        <div>SMART <span>RESTAURANT</span></div>
+    </div>
+    <div class="nav-buttons">
+        <button id="btnClient" class="active" onclick="switchView('client')">🍽️ Menyu</button>
+        <button id="btnAdmin" onclick="openAdmin()">⚙️ Admin Panel</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- MIJOZ QISMI -->
+    <div id="clientView">
+        <!-- Hero Banner -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <span class="hero-badge">⚡ Tezkor va Aqlli Xizmat</span>
+                <h1>Dunyo taomlari bir joyda — <span>issiq va mazali!</span></h1>
+                <p>Milliy, Yapon, Koreys taomlari, Fast Food va shirinliklarni stolingizdan turib buyurtma qiling.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" oninput="renderMenu()" placeholder="🔍 Taom nomini qidiring (masalan: Osh, Sushi, Ramen...)">
+            </div>
+        </section>
+
+        <div class="client-layout">
+            <div>
+                <!-- Kategoriyalar -->
+                <div class="categories">
+                    <button class="cat-btn active" onclick="filterMenu('Hammasi', this)">🔥 Hammasi</button>
+                    <button class="cat-btn" onclick="filterMenu('Milliy taomlar', this)">🇺🇿 Milliy taomlar</button>
+                    <button class="cat-btn" onclick="filterMenu('Yapon taomlari', this)">🇯🇵 Yapon taomlari</button>
+                    <button class="cat-btn" onclick="filterMenu('Koreys taomlari', this)">🇰🇷 Koreys taomlari</button>
+                    <button class="cat-btn" onclick="filterMenu('Fast Food', this)">🍔 Fast Food</button>
+                    <button class="cat-btn" onclick="filterMenu('Shirinliklar', this)">🍰 Shirinliklar</button>
+                    <button class="cat-btn" onclick="filterMenu('Ichimliklar', this)">🥤 Ichimliklar</button>
+                </div>
+
+                <!-- Taomlar ro'yxati -->
+                <div id="menuGrid" class="menu-grid"></div>
+            </div>
+
+            <!-- Savatcha -->
+            <aside class="cart-panel">
+                <div class="cart-header">
+                    <h2>🛒 Savatcha</h2>
+                    <span id="cartCount" class="cart-badge">0 ta</span>
+                </div>
+
+                <label class="select-label">Stol yoki yetkazib berish turi:</label>
+                <select id="tableNumber" class="table-select">
+                    <option value="1-stol">🪑 1-stol</option>
+                    <option value="2-stol">🪑 2-stol</option>
+                    <option value="3-stol">🪑 3-stol</option>
+                    <option value="4-stol">🪑 4-stol</option>
+                    <option value="5-stol">🪑 5-stol</option>
+                    <option value="VIP xona">👑 VIP xona</option>
+                    <option value="Olib ketish">🛍️ Olib ketish</option>
+                </select>
+
+                <div id="cartItems" class="cart-items">
+                    <div class="empty-cart">
+                        <span>🍽️</span>
+                        <p>Hozircha savatcha bo'sh</p>
+                    </div>
+                </div>
+
+                <div class="bill-summary">
+                    <div class="bill-row">
+                        <span>Taomlar narxi:</span>
+                        <span id="subTotal">0 so'm</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Xizmat haqi (10%):</span>
+                        <span id="serviceFee">0 so'm</span>
+                    </div>
+                    <div class="bill-total">
+                        <span>Jami to'lov:</span>
+                        <span id="grandTotal">0 so'm</span>
+                    </div>
+                </div>
+
+                <button class="order-btn" onclick="placeOrder()">🚀 Buyurtma berish</button>
+            </aside>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL QISMI -->
+    <div id="adminView" class="admin-view">
+        <div class="admin-stats">
+            <div class="stat-card">
+                <span>Jami taomlar</span>
+                <strong id="statMenuCount">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Jami buyurtmalar</span>
+                <strong id="statOrdersCount">0</strong>
+            </div>
+            <div class="stat-card highlight">
+                <span>Umumiy tushum</span>
+                <strong id="totalRevenue">0 so'm</strong>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Yangi taom qo'shish -->
+            <div class="card">
+                <h3 class="card-title">➕ Yangi taom qo'shish</h3>
+                <form id="addFoodForm" onsubmit="addFood(event)">
+                    <div class="form-group">
+                        <label>Taom nomi</label>
+                        <input type="text" id="foodName" required placeholder="Masalan: Manti">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategoriya</label>
+                        <select id="foodCategory">
+                            <option value="Milliy taomlar">Milliy taomlar</option>
+                            <option value="Yapon taomlari">Yapon taomlari</option>
+                            <option value="Koreys taomlari">Koreys taomlari</option>
+                            <option value="Fast Food">Fast Food</option>
+                            <option value="Shirinliklar">Shirinliklar</option>
+                            <option value="Ichimliklar">Ichimliklar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Narxi (so'mda)</label>
+                        <input type="number" id="foodPrice" required placeholder="35000">
+                    </div>
+                    <div class="form-group">
+                        <label>Qisqacha tavsif</label>
+                        <input type="text" id="foodDesc" placeholder="Go'shtli, issiq va mazali...">
+                    </div>
+                    <div class="form-group">
+                        <label>Rasm havolasi (URL)</label>
+                        <input type="url" id="foodImage" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="add-btn">Menyuga qo'shish</button>
+                </form>
+            </div>
+
+            <!-- Kelib tushgan buyurtmalar -->
+            <div class="card">
+                <h3 class="card-title">📋 Kelib tushgan buyurtmalar</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stol / Vaqt</th>
+                                <th>Buyurtma tarkibi</th>
+                                <th>Summa</th>
+                                <th>Holati</th>
+                                <th>Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mavjud menyuni boshqarish -->
+        <div class="card">
+            <h3 class="card-title">🍔 Menyudagi barcha taomlar</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rasm</th>
+                            <th>Nomi</th>
+                            <th>Kategoriya</th>
+                            <th>Narxi</th>
+                            <th>O'chirish</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminMenuTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chek Modal -->
+<div id="receiptModal" class="modal">
+    <div class="modal-content">
+        <div class="check-icon">✅</div>
+        <h2>Buyurtma qabul qilindi!</h2>
+        <p class="modal-subtitle">Oshxonaga xabar yuborildi, tez orada tayyor bo'ladi.</p>
+        <div id="receiptDetails" class="receipt-details"></div>
+        <button class="add-btn" onclick="closeModal()">Tushunarli</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

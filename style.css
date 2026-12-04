@@ -25,7 +25,7 @@
 
 body {
     background-color: var(--bg-main);
-    background-image: 
+    background-image:
         radial-gradient(circle at 15% 10%, rgba(255, 107, 0, 0.16), transparent 35%),
         radial-gradient(circle at 85% 80%, rgba(255, 69, 0, 0.12), transparent 40%);
     color: var(--text-main);
@@ -658,6 +658,29 @@ th {
     border-radius: 8px;
 }
 
+.action-btns {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    background: rgba(255, 107, 0, 0.16);
+    color: var(--primary-light);
+    border: 1px solid rgba(255, 107, 0, 0.45);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.edit-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
 .del-btn {
     background: rgba(239, 68, 68, 0.15);
     color: var(--danger);
@@ -666,11 +689,29 @@ th {
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
+    transition: 0.2s;
 }
 
 .del-btn:hover {
     background: var(--danger);
     color: white;
+}
+
+.cancel-btn {
+    padding: 10px 14px;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.cancel-btn:hover {
+    color: var(--text-main);
+    border-color: var(--text-muted);
 }
 
 .status-badge {
@@ -697,6 +738,7 @@ th {
     justify-content: center;
     align-items: center;
     z-index: 200;
+    padding: 15px;
 }
 
 .modal-content {
@@ -708,6 +750,23 @@ th {
     max-width: 420px;
     text-align: center;
     box-shadow: 0 0 35px var(--primary-glow);
+}
+
+.edit-modal-content {
+    max-width: 460px;
+    text-align: left;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.modal-actions .add-btn {
+    flex: 1;
 }
 
 .check-icon {
